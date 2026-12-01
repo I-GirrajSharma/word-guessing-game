@@ -285,20 +285,20 @@
                 <div class="stat-value" id="attemptsLeft">6</div>
             </div>
             <div class="stat-item">
-                <div class="stat-label">Letters Found</div>
+                <div class="stat-label">Letters Revealed</div>
                 <div class="stat-value" id="lettersFound">0</div>
             </div>
         </div>
 
         <div class="input-section">
-            <input type="text" id="letterInput" maxlength="1" placeholder="?" autofocus>
+            <input type="text" id="letterInput" maxlength="1" placeholder="?" aria-label="Guess a letter" autofocus>
             <div class="button-group">
                 <button id="guessBtn">Guess Letter</button>
                 <button id="newGameBtn">New Game</button>
             </div>
         </div>
 
-        <div class="message" id="message"></div>
+        <div class="message" id="message" role="status" aria-live="polite" aria-atomic="true"></div>
 
         <div class="guessed-letters">
             <div class="guessed-title">Guessed Letters:</div>
@@ -381,7 +381,7 @@
         // Update statistics
         function updateStats() {
             attemptsLeftEl.textContent = attemptsLeft;
-            lettersFoundEl.textContent = correctGuesses.length;
+            lettersFoundEl.textContent = currentWord.split("").filter(letter => correctGuesses.includes(letter)).length;
         }
 
         // Update guessed letters display
